@@ -1,0 +1,705 @@
+{
+  "cards": [
+    {
+      "id": "amazon-pay-icici",
+      "name": "Amazon Pay ICICI",
+      "issuer": "ICICI Bank",
+      "segment": "Cashback",
+      "joining": 0,
+      "fee": 0,
+      "waiver": null,
+      "min_income": 300000,
+      "base": 0.01,
+      "cat": {
+        "online": 0.03,
+        "bills": 0.02
+      },
+      "cat_cap": {
+        "online": 99999
+      },
+      "lounge_value": 0,
+      "welcome": 0,
+      "forex": 0.035,
+      "milestones": [],
+      "redeem": "Amazon Pay balance — auto 1 cashback point = ₹1, no thresholds.",
+      "redeem_value": 1.0,
+      "tags": [
+        "Lifetime free",
+        "Amazon",
+        "no fee"
+      ],
+      "note": "5% on Amazon for Prime members (modelled ~3% blended). True LTF. Best no-fee everyday card.",
+      "official_url": "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "axis-ace",
+      "name": "Axis ACE",
+      "issuer": "Axis Bank",
+      "segment": "Cashback",
+      "joining": 499,
+      "fee": 499,
+      "waiver": 200000,
+      "min_income": 300000,
+      "base": 0.015,
+      "cat": {
+        "bills": 0.05,
+        "dining": 0.04,
+        "travel": 0.04,
+        "online": 0.02
+      },
+      "cat_cap": {
+        "bills": 6000,
+        "dining": 6000,
+        "travel": 6000
+      },
+      "lounge_value": 1800,
+      "welcome": 0,
+      "forex": 0.035,
+      "milestones": [],
+      "redeem": "Direct cashback to statement — auto-credited monthly, 1:1 rupees.",
+      "redeem_value": 1.0,
+      "tags": [
+        "Flat cashback",
+        "bills 5%",
+        "low fee"
+      ],
+      "note": "5% on utility bills + Google Pay recharges, 4% on Swiggy/Zomato/Ola, 2% flat elsewhere.",
+      "official_url": "https://www.axisbank.com/retail/cards/credit-card/ace-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "sbi-cashback",
+      "name": "SBI Cashback",
+      "issuer": "SBI Card",
+      "segment": "Cashback",
+      "joining": 999,
+      "fee": 999,
+      "waiver": 200000,
+      "min_income": 300000,
+      "base": 0.01,
+      "cat": {
+        "online": 0.05
+      },
+      "cat_cap": {
+        "online": 60000
+      },
+      "reward_cap": 60000,
+      "lounge_value": 0,
+      "welcome": 0,
+      "forex": 0.0399,
+      "milestones": [],
+      "redeem": "Auto cashback to statement, 1:1 rupees. No merchant restriction online.",
+      "redeem_value": 1.0,
+      "tags": [
+        "5% online",
+        "any merchant"
+      ],
+      "note": "Flat 5% on ANY online spend (no merchant tie-in), 1% offline. ₹5,000/mo cashback cap.",
+      "official_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "hdfc-millennia",
+      "name": "HDFC Millennia",
+      "issuer": "HDFC Bank",
+      "segment": "Cashback",
+      "joining": 1000,
+      "fee": 1000,
+      "waiver": 100000,
+      "min_income": 350000,
+      "base": 0.01,
+      "cat": {
+        "online": 0.05,
+        "dining": 0.05,
+        "entertainment": 0.05
+      },
+      "cat_cap": {
+        "online": 12000,
+        "dining": 6000,
+        "entertainment": 6000
+      },
+      "lounge_value": 1600,
+      "welcome": 1000,
+      "forex": 0.035,
+      "milestones": [],
+      "redeem": "CashPoints → statement credit at 1:1 (or products at lower value). Use statement credit.",
+      "redeem_value": 1.0,
+      "tags": [
+        "Amazon/Flipkart 5%",
+        "quarterly lounge"
+      ],
+      "note": "5% on Amazon, Flipkart, Swiggy, Zomato, Myntra, Cult, etc. ₹1,000 cashback cap/mo per bucket.",
+      "official_url": "https://www.hdfcbank.com/personal/pay/cards/millennia-cards/millennia-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "flipkart-axis",
+      "name": "Flipkart Axis",
+      "issuer": "Axis Bank",
+      "segment": "Cashback",
+      "joining": 500,
+      "fee": 500,
+      "waiver": 350000,
+      "min_income": 300000,
+      "base": 0.015,
+      "cat": {
+        "online": 0.04,
+        "dining": 0.04,
+        "travel": 0.04
+      },
+      "cat_cap": {},
+      "lounge_value": 1600,
+      "welcome": 600,
+      "forex": 0.035,
+      "milestones": [],
+      "redeem": "Direct cashback to statement, 1:1 rupees.",
+      "redeem_value": 1.0,
+      "tags": [
+        "Flipkart 5%",
+        "Swiggy/PVR 4%"
+      ],
+      "note": "5% Flipkart/Cleartrip, 4% on preferred (Swiggy, Uber, PVR, cult), 1.5% flat.",
+      "official_url": "https://www.axisbank.com/retail/cards/credit-card/flipkart-axisbank-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "tata-neu-infinity",
+      "name": "Tata Neu Infinity (HDFC)",
+      "issuer": "HDFC Bank",
+      "segment": "Cashback",
+      "joining": 1499,
+      "fee": 1499,
+      "waiver": 300000,
+      "min_income": 600000,
+      "base": 0.015,
+      "cat": {
+        "online": 0.05,
+        "groceries": 0.05,
+        "bills": 0.05
+      },
+      "cat_cap": {},
+      "lounge_value": 3200,
+      "welcome": 1499,
+      "forex": 0.02,
+      "milestones": [],
+      "redeem": "NeuCoins (1 = ₹1) spent across Tata Neu ecosystem (BigBasket, Croma, 1mg, Air India, etc.).",
+      "redeem_value": 1.0,
+      "tags": [
+        "Tata ecosystem",
+        "5% NeuCoins",
+        "UPI rewards"
+      ],
+      "note": "5% NeuCoins on Tata brands + UPI rewards. Great if you shop BigBasket/Croma/Air India.",
+      "official_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "axis-atlas",
+      "name": "Axis Atlas",
+      "issuer": "Axis Bank",
+      "segment": "Travel",
+      "joining": 5000,
+      "fee": 5000,
+      "waiver": 0,
+      "min_income": 900000,
+      "base": 0.02,
+      "cat": {
+        "travel": 0.05
+      },
+      "cat_cap": {},
+      "lounge_value": 9000,
+      "welcome": 2500,
+      "forex": 0.035,
+      "milestones": [
+        [
+          300000,
+          2500
+        ],
+        [
+          750000,
+          2500
+        ],
+        [
+          1500000,
+          5000
+        ]
+      ],
+      "redeem": "EDGE Miles → transfer to airline/hotel partners (Marriott, Accor, Vistara...) ~₹1+/mile.",
+      "redeem_value": 1.0,
+      "tags": [
+        "Miles",
+        "airline transfer",
+        "lounge"
+      ],
+      "note": "2 EDGE Miles/₹100 base, 5/₹100 on travel. Milestones add miles. Transfer partners give best value.",
+      "official_url": "https://www.axisbank.com/retail/cards/credit-card/axis-bank-atlas-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "amex-plat-travel",
+      "name": "Amex Platinum Travel",
+      "issuer": "American Express",
+      "segment": "Travel",
+      "joining": 3500,
+      "fee": 5000,
+      "waiver": 0,
+      "min_income": 600000,
+      "base": 0.012,
+      "cat": {},
+      "cat_cap": {},
+      "lounge_value": 4000,
+      "welcome": 4000,
+      "forex": 0.035,
+      "milestones": [
+        [
+          400000,
+          9000
+        ],
+        [
+          550000,
+          7000
+        ]
+      ],
+      "redeem": "Membership Rewards → Taj vouchers / partner transfer. Milestone vouchers are the real value.",
+      "redeem_value": 0.5,
+      "tags": [
+        "Milestone-driven",
+        "Taj vouchers"
+      ],
+      "note": "Value is almost entirely in the ₹4L & ₹5.5L milestone bonuses — only worth it if you hit them.",
+      "official_url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "amex-mrcc",
+      "name": "Amex Membership Rewards (MRCC)",
+      "issuer": "American Express",
+      "segment": "Rewards",
+      "joining": 1000,
+      "fee": 1500,
+      "waiver": 0,
+      "min_income": 600000,
+      "base": 0.015,
+      "cat": {},
+      "cat_cap": {},
+      "lounge_value": 0,
+      "welcome": 1500,
+      "forex": 0.035,
+      "milestones": [
+        [
+          180000,
+          4500
+        ]
+      ],
+      "redeem": "MR points → 18% off when buying gift vouchers (effective best route), or 1,000-point packs.",
+      "redeem_value": 0.45,
+      "tags": [
+        "Entry Amex",
+        "voucher value"
+      ],
+      "note": "Key trick: 4 txns ≥₹1,500/mo gives 1,000 bonus pts; redeem to vouchers for best effective rate.",
+      "official_url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "idfc-first-wealth",
+      "name": "IDFC FIRST Wealth",
+      "issuer": "IDFC FIRST Bank",
+      "segment": "Travel",
+      "joining": 0,
+      "fee": 0,
+      "waiver": null,
+      "min_income": 1200000,
+      "base": 0.0075,
+      "cat": {
+        "online": 0.025,
+        "dining": 0.025
+      },
+      "cat_cap": {},
+      "lounge_value": 4000,
+      "welcome": 500,
+      "forex": 0.015,
+      "milestones": [],
+      "redeem": "Reward points (never expire) 1 pt = ₹0.25 against statement / catalogue.",
+      "redeem_value": 0.25,
+      "tags": [
+        "Lifetime free",
+        "low forex",
+        "10x"
+      ],
+      "note": "Up to 10x points above ₹20k/mo spend. LTF + low 1.5% forex + lounge — great keep-forever card.",
+      "official_url": "https://www.idfcfirstbank.com/credit-card/wealth",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "hsbc-live-plus",
+      "name": "HSBC Live+ ",
+      "issuer": "HSBC",
+      "segment": "Cashback",
+      "joining": 0,
+      "fee": 999,
+      "waiver": 200000,
+      "min_income": 400000,
+      "base": 0.015,
+      "cat": {
+        "dining": 0.1,
+        "groceries": 0.1,
+        "entertainment": 0.1
+      },
+      "cat_cap": {
+        "dining": 12000,
+        "groceries": 12000,
+        "entertainment": 12000
+      },
+      "lounge_value": 1600,
+      "welcome": 1000,
+      "forex": 0.0299,
+      "milestones": [],
+      "redeem": "Cashback auto-credited to statement, 1:1 rupees.",
+      "redeem_value": 1.0,
+      "tags": [
+        "10% dining/grocery",
+        "low forex"
+      ],
+      "note": "10% cashback on dining, groceries & food delivery (capped ₹1,000/mo). Very strong for foodies.",
+      "official_url": "https://www.hsbc.co.in/credit-cards/products/live-plus/",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "bpcl-sbi-octane",
+      "name": "BPCL SBI Octane",
+      "issuer": "SBI Card",
+      "segment": "Fuel",
+      "joining": 1499,
+      "fee": 1499,
+      "waiver": 200000,
+      "min_income": 400000,
+      "base": 0.0025,
+      "cat": {
+        "fuel": 0.0725,
+        "dining": 0.025,
+        "groceries": 0.025,
+        "entertainment": 0.025
+      },
+      "cat_cap": {
+        "fuel": 12000
+      },
+      "lounge_value": 1600,
+      "welcome": 6000,
+      "forex": 0.035,
+      "milestones": [],
+      "redeem": "Reward points 1 = ₹0.25, best redeemed for BPCL fuel / catalogue.",
+      "redeem_value": 0.25,
+      "tags": [
+        "7.25% fuel",
+        "BPCL"
+      ],
+      "note": "Best-in-class for fuel at BPCL pumps (~7.25% value). Worth it if you spend big on petrol/diesel.",
+      "official_url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "indianoil-axis",
+      "name": "IndianOil Axis",
+      "issuer": "Axis Bank",
+      "segment": "Fuel",
+      "joining": 500,
+      "fee": 500,
+      "waiver": 50000,
+      "min_income": 300000,
+      "base": 0.01,
+      "cat": {
+        "fuel": 0.05,
+        "online": 0.04,
+        "dining": 0.04
+      },
+      "cat_cap": {
+        "fuel": 6000
+      },
+      "lounge_value": 0,
+      "welcome": 250,
+      "forex": 0.035,
+      "milestones": [],
+      "redeem": "Reward points 1 = ₹1 against IOCL fuel at partner pumps.",
+      "redeem_value": 1.0,
+      "tags": [
+        "4% IOCL fuel",
+        "low fee"
+      ],
+      "note": "5% value on IndianOil fuel + 4% on online/dining. Cheap entry fuel card.",
+      "official_url": "https://www.axisbank.com/retail/cards/credit-card/indianoil-axis-bank-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "hdfc-regalia-gold",
+      "name": "HDFC Regalia Gold",
+      "issuer": "HDFC Bank",
+      "segment": "Premium",
+      "joining": 2500,
+      "fee": 2500,
+      "waiver": 400000,
+      "min_income": 1200000,
+      "base": 0.0128,
+      "cat": {
+        "online": 0.05,
+        "groceries": 0.05,
+        "dining": 0.05
+      },
+      "cat_cap": {},
+      "lounge_value": 8000,
+      "welcome": 2500,
+      "forex": 0.02,
+      "milestones": [
+        [
+          150000,
+          1500
+        ],
+        [
+          500000,
+          5000
+        ]
+      ],
+      "redeem": "Reward points → flights/hotels on SmartBuy at 1 pt = ₹0.50 (best), or ₹0.30 catalogue.",
+      "redeem_value": 0.5,
+      "tags": [
+        "5x on Nykaa/Marks",
+        "lounge",
+        "vouchers"
+      ],
+      "note": "5x points on Marks&Spencer, Nykaa, Reliance Digital + 12 domestic lounges. Solid mid-premium.",
+      "official_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/regalia-gold-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "axis-magnus",
+      "name": "Axis Magnus / Reserve",
+      "issuer": "Axis Bank",
+      "segment": "Premium",
+      "joining": 12500,
+      "fee": 12500,
+      "waiver": 2500000,
+      "min_income": 1800000,
+      "base": 0.012,
+      "cat": {
+        "travel": 0.05
+      },
+      "cat_cap": {},
+      "lounge_value": 14000,
+      "welcome": 12500,
+      "forex": 0.02,
+      "milestones": [
+        [
+          100000,
+          2000
+        ]
+      ],
+      "redeem": "EDGE points → airline/hotel transfer partners — the transfer ratio is where the value is.",
+      "redeem_value": 0.2,
+      "tags": [
+        "Transfer partners",
+        "unlimited lounge"
+      ],
+      "note": "Big lounge + transfer-partner value for heavy travellers. High fee — only pays off at scale.",
+      "official_url": "https://www.axisbank.com/retail/cards/credit-card/reserve-credit-card/index",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "icici-sapphiro",
+      "name": "ICICI Sapphiro",
+      "issuer": "ICICI Bank",
+      "segment": "Premium",
+      "joining": 6500,
+      "fee": 3500,
+      "waiver": 600000,
+      "min_income": 1200000,
+      "base": 0.01,
+      "cat": {
+        "online": 0.03,
+        "dining": 0.03,
+        "travel": 0.03
+      },
+      "cat_cap": {},
+      "lounge_value": 7000,
+      "welcome": 5000,
+      "forex": 0.0349,
+      "milestones": [],
+      "redeem": "Reward points 1 = ₹0.25 (catalogue) — value is in lounge + movie/dining offers, not points.",
+      "redeem_value": 0.25,
+      "tags": [
+        "Lounge",
+        "BookMyShow 2-for-1"
+      ],
+      "note": "Lifestyle premium card — buy-1-get-1 movies, golf, domestic + intl lounge. Points are weak.",
+      "official_url": "https://www.icicibank.com/personal-banking/cards/credit-card/sapphiro-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "hdfc-infinia",
+      "name": "HDFC Infinia Metal",
+      "issuer": "HDFC Bank",
+      "segment": "Super-premium",
+      "joining": 12500,
+      "fee": 12500,
+      "waiver": 1000000,
+      "min_income": 3600000,
+      "base": 0.033,
+      "cat": {
+        "travel": 0.05,
+        "online": 0.05,
+        "groceries": 0.05
+      },
+      "cat_cap": {},
+      "lounge_value": 16000,
+      "welcome": 12500,
+      "forex": 0.02,
+      "milestones": [],
+      "redeem": "5 RP/₹150 base, 10x on SmartBuy. Redeem 1 RP = ₹1 on SmartBuy flights/hotels (the killer feature).",
+      "redeem_value": 1.0,
+      "tags": [
+        "10x SmartBuy",
+        "unlimited lounge",
+        "best-in-class"
+      ],
+      "note": "Gold standard. 3.3% base, up to 33% on SmartBuy via 10x. Unlimited lounge (self+guest). Invite-heavy.",
+      "official_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/infinia",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "hdfc-diners-black",
+      "name": "HDFC Diners Club Black",
+      "issuer": "HDFC Bank",
+      "segment": "Super-premium",
+      "joining": 10000,
+      "fee": 10000,
+      "waiver": 800000,
+      "min_income": 1750000,
+      "base": 0.033,
+      "cat": {
+        "travel": 0.05,
+        "online": 0.05,
+        "dining": 0.05
+      },
+      "cat_cap": {},
+      "lounge_value": 15000,
+      "welcome": 10000,
+      "forex": 0.02,
+      "milestones": [
+        [
+          800000,
+          0
+        ]
+      ],
+      "redeem": "Same 10x SmartBuy engine as Infinia; 1 RP = ₹1 on SmartBuy. Complimentary memberships (Swiggy One, etc.).",
+      "redeem_value": 1.0,
+      "tags": [
+        "10x SmartBuy",
+        "unlimited lounge",
+        "memberships"
+      ],
+      "note": "Near-Infinia rewards at a lower bar. Diners acceptance is the only catch. Excellent for big online spenders.",
+      "official_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/diners-club-black",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "icici-emeralde-private",
+      "name": "ICICI Emeralde Private Metal",
+      "issuer": "ICICI Bank",
+      "segment": "Super-premium",
+      "joining": 12499,
+      "fee": 12499,
+      "waiver": 1000000,
+      "min_income": 3600000,
+      "base": 0.03,
+      "cat": {
+        "online": 0.03,
+        "travel": 0.03,
+        "dining": 0.03
+      },
+      "cat_cap": {},
+      "lounge_value": 16000,
+      "welcome": 12499,
+      "forex": 0.02,
+      "milestones": [],
+      "redeem": "6 RP/₹200, 1 RP = ₹1 across categories (incl. statement credit) — unusually flexible redemption.",
+      "redeem_value": 1.0,
+      "tags": [
+        "1 pt = ₹1 anywhere",
+        "unlimited lounge",
+        "low forex"
+      ],
+      "note": "Flat ~3% with the rare 1pt=₹1 flexibility (even rent/edu earn). Unlimited lounge + golf. Top all-rounder.",
+      "official_url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+      "last_verified": "2026-06-18"
+    },
+    {
+      "id": "amex-platinum-charge",
+      "name": "Amex Platinum Charge",
+      "issuer": "American Express",
+      "segment": "Super-premium",
+      "joining": 60000,
+      "fee": 60000,
+      "waiver": 0,
+      "min_income": 2500000,
+      "base": 0.01,
+      "cat": {},
+      "cat_cap": {},
+      "lounge_value": 45000,
+      "welcome": 45000,
+      "forex": 0.035,
+      "milestones": [],
+      "redeem": "MR points to partner transfer; but real value is Taj/Marriott/Hilton elite status + Centurion lounges + ₹45k+ of vouchers.",
+      "redeem_value": 0.5,
+      "tags": [
+        "Status + lounges",
+        "luxury benefits"
+      ],
+      "note": "A benefits card, not a rewards card. Worth it only if you'll use the hotel status, lounges & vouchers.",
+      "official_url": "https://www.americanexpress.com/in/charge-cards/platinum-card/",
+      "last_verified": "2026-06-18"
+    }
+  ],
+  "categories": [
+    [
+      "online",
+      "Online shopping",
+      "🛒"
+    ],
+    [
+      "dining",
+      "Dining & food delivery",
+      "🍽️"
+    ],
+    [
+      "groceries",
+      "Groceries & quick-comm",
+      "🛍️"
+    ],
+    [
+      "fuel",
+      "Fuel",
+      "⛽"
+    ],
+    [
+      "travel",
+      "Travel (flights/hotels)",
+      "✈️"
+    ],
+    [
+      "bills",
+      "Utilities & bills",
+      "💡"
+    ],
+    [
+      "entertainment",
+      "Entertainment / OTT",
+      "🎬"
+    ],
+    [
+      "other",
+      "Everything else",
+      "💳"
+    ]
+  ],
+  "last_verified": "2026-06-18"
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Advisor — India</title>
+<style>
+:root{
+  --cream:#FBF7EF; --navy:#14274E; --navy2:#1d3461; --gold:#B8860B; --gold-l:#e4c45a;
+  --ink:#1d2433; --muted:#6b7280; --line:#e6e0d2; --bg:#f6f3ec; --card:#ffffff;
+  --green:#1a7f4b; --green-bg:#e7f5ec; --red:#c0392b; --red-bg:#fbecea;
+  --chip:#f0ebde; --shadow:0 1px 3px rgba(20,39,78,.07),0 1px 2px rgba(20,39,78,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;padding-bottom:60px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:18px 0 16px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700}
+.brand span{color:var(--gold-l)}
+.brand small{display:block;font-family:-apple-system,sans-serif;font-weight:400;font-size:12px;opacity:.8;margin-top:1px}
+.datebadge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;font-size:12.5px}
+.disc{background:#fff7e6;border:1px solid #f0dca8;border-left:4px solid var(--gold);border-radius:8px;padding:9px 14px;font-size:12px;color:#7a5b12;margin:14px 0}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:16px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:12px;font-weight:700}
+label.fl{font-size:12px;font-weight:600;color:var(--navy);display:block;margin:10px 0 4px}
+input[type=number]{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;background:#fff}
+input:focus{outline:none;border-color:var(--gold)}
+.seg{display:flex;gap:6px;margin-top:4px}
+.seg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px;font-size:13px;cursor:pointer;font-weight:600;color:var(--navy)}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.preset{background:var(--chip);border:1.5px solid transparent;border-radius:20px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-weight:600;color:var(--navy)}
+.preset:hover{background:#e6dec9}
+.slrow{margin:11px 0}
+.slrow .top{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.slrow .top b{color:var(--navy);font-variant-numeric:tabular-nums}
+.slrow input[type=range]{width:100%;accent-color:var(--gold);margin-top:5px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;cursor:pointer}
+.toggle input{width:16px;height:16px;accent-color:var(--gold)}
+.tot{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--navy);border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+/* results */
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.kpi{flex:1;min-width:150px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:12px;padding:13px 15px}
+.kpi .l{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.5px}
+.kpi .v{font-size:21px;font-weight:700;margin-top:2px}
+.kpi .s{font-size:11.5px;opacity:.85;margin-top:1px}
+.cardrow{border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin-bottom:11px;background:#fff;box-shadow:var(--shadow);transition:.12s}
+.cardrow:hover{border-color:var(--gold)}
+.cardrow.top{border:1.5px solid var(--gold);background:linear-gradient(180deg,#fffdf7,#fff)}
+.crh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;cursor:pointer}
+.crh .nm{font-size:16px;font-weight:700;color:var(--navy)}
+.crh .iss{font-size:12px;color:var(--muted)}
+.crh .net{text-align:right;white-space:nowrap}
+.crh .net .big{font-size:20px;font-weight:800;color:var(--green)}
+.crh .net .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;margin-right:8px}
+.cardrow.top .rank{background:var(--gold)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{background:var(--chip);border-radius:14px;padding:3px 10px;font-size:11px;color:var(--navy);font-weight:600}
+.bar{height:7px;border-radius:5px;background:#eee;overflow:hidden;margin-top:10px}
+.bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.detail{display:none;margin-top:13px;border-top:1px dashed var(--line);padding-top:12px;font-size:13px}
+.cardrow.open .detail{display:block}
+.brk{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:8px 0}
+.brk .r{display:flex;justify-content:space-between;font-size:12.5px;border-bottom:1px dotted var(--line);padding:3px 0}
+.brk .r b{font-variant-numeric:tabular-nums}
+.adv{background:var(--green-bg);border-left:3px solid var(--green);border-radius:7px;padding:9px 12px;margin-top:9px;font-size:12.5px}
+.adv.gold{background:#fff7e6;border-left-color:var(--gold)}
+.note{font-size:12.5px;color:#444;margin-top:8px}
+.maxtbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.maxtbl th,.maxtbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.maxtbl th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.maxtbl td b{color:var(--green)}
+.ineligible{opacity:.55}
+h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:18px 0 10px;font-weight:700}
+.comboscale{display:flex;gap:10px;flex-wrap:wrap}
+.cscale{flex:1;min-width:120px;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff}
+.cscale.on{border-color:var(--gold);background:linear-gradient(180deg,#fffdf7,#fff);box-shadow:var(--shadow)}
+.cscale .cs-l{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700}
+.cscale .cs-v{font-size:18px;font-weight:800;color:var(--navy);margin-top:2px}
+.cscale .cs-g{font-size:11.5px;color:var(--green);font-weight:600;margin-top:1px}
+.comborow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.combocard{flex:1;min-width:200px;border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fbfaf5}
+.combocard .cc-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.combocard .cc-h b{color:var(--navy);font-size:14.5px}
+.combocard .cc-h span{font-size:12px;color:var(--green);font-weight:700;white-space:nowrap}
+.combocard .cc-route{font-size:13px;margin-top:6px}
+.combocard .cc-route b{color:var(--gold)}
+.combocard .cc-meta{font-size:11.5px;color:var(--muted);margin-top:5px}
+.cc-plus{display:flex;align-items:center;font-size:22px;color:var(--gold);font-weight:700}
+@media(max-width:600px){.cc-plus{display:none}}
+.src{font-size:11.5px;color:var(--muted);margin-top:10px;border-top:1px dotted var(--line);padding-top:8px}
+.src a{color:var(--navy);font-weight:700;text-decoration:none}
+.src a:hover{color:var(--gold);text-decoration:underline}
+.src .srcnote{font-style:italic}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <div class="brand">Credit Card <span>Advisor</span><small>India · net-annual-value ranking</small></div>
+  <div class="datebadge"><b id="ncards"></b> cards · details verified <b id="verdate"></b></div>
+</div></header>
+
+<div class="wrap">
+  <div class="disc">⚠️ Educational tool, not financial advice. Reward rates are good-faith approximations (early 2026) encoded as effective value-back %; verify current terms with the issuer before applying. "Net value" assumes you redeem optimally and pay in full each month — carrying a balance wipes out all rewards.</div>
+
+  <div class="layout">
+    <!-- ============ LEFT: inputs ============ -->
+    <div>
+      <div class="panel">
+        <h3>Your profile</h3>
+        <label class="fl">Annual income (₹)</label>
+        <input type="number" id="income" value="1800000" step="100000">
+        <label class="fl">Employment</label>
+        <div class="seg" id="emp">
+          <button data-v="salaried" class="on">Salaried</button>
+          <button data-v="self">Self-employed</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="lounge" checked> I travel / value airport lounges</label>
+        <div class="hint">Counts each card's lounge access in its value.</div>
+      </div>
+
+      <div class="panel">
+        <h3>Monthly spends</h3>
+        <div class="presets" id="presets"></div>
+        <div id="sliders"></div>
+        <div class="tot"><span>Total / month</span><b id="totm">₹0</b></div>
+        <div class="tot" style="border:none;padding-top:4px"><span>Total / year</span><b id="toty">₹0</b></div>
+      </div>
+    </div>
+
+    <!-- ============ RIGHT: results ============ -->
+    <div>
+      <div class="summary" id="summary"></div>
+      <h2 class="sec">Best cards for you — ranked by net annual value</h2>
+      <div id="results"></div>
+
+      <h2 class="sec">🔑 Optimal card combo (stacking strategy)</h2>
+      <div class="panel" id="combobox"></div>
+
+      <h2 class="sec">💡 Maximise points — best card per spend category</h2>
+      <div class="panel" style="padding:10px 14px">
+        <table class="maxtbl"><thead><tr><th>Category</th><th>Your spend/yr</th><th>Best card</th><th>Rate</th><th>Earns/yr</th></tr></thead>
+        <tbody id="maxbody"></tbody></table>
+        <div class="hint" style="margin-top:8px">Holding the top-ranked card plus one specialist (e.g. a fuel or dining card) lets each spend land on its best earner — the multi-card "stacking" strategy.</div>
+      </div>
+
+      <h2 class="sec">🎯 Redemption playbook</h2>
+      <div class="panel" id="redeembox"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB = {"cards": [{"id": "amazon-pay-icici", "name": "Amazon Pay ICICI", "issuer": "ICICI Bank", "segment": "Cashback", "joining": 0, "fee": 0, "waiver": null, "min_income": 300000, "base": 0.01, "cat": {"online": 0.03, "bills": 0.02}, "cat_cap": {"online": 99999}, "lounge_value": 0, "welcome": 0, "forex": 0.035, "milestones": [], "redeem": "Amazon Pay balance — auto 1 cashback point = ₹1, no thresholds.", "redeem_value": 1.0, "tags": ["Lifetime free", "Amazon", "no fee"], "note": "5% on Amazon for Prime members (modelled ~3% blended). True LTF. Best no-fee everyday card.", "official_url": "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card", "last_verified": "2026-06-18"}, {"id": "axis-ace", "name": "Axis ACE", "issuer": "Axis Bank", "segment": "Cashback", "joining": 499, "fee": 499, "waiver": 200000, "min_income": 300000, "base": 0.015, "cat": {"bills": 0.05, "dining": 0.04, "travel": 0.04, "online": 0.02}, "cat_cap": {"bills": 6000, "dining": 6000, "travel": 6000}, "lounge_value": 1800, "welcome": 0, "forex": 0.035, "milestones": [], "redeem": "Direct cashback to statement — auto-credited monthly, 1:1 rupees.", "redeem_value": 1.0, "tags": ["Flat cashback", "bills 5%", "low fee"], "note": "5% on utility bills + Google Pay recharges, 4% on Swiggy/Zomato/Ola, 2% flat elsewhere.", "official_url": "https://www.axisbank.com/retail/cards/credit-card/ace-credit-card", "last_verified": "2026-06-18"}, {"id": "sbi-cashback", "name": "SBI Cashback", "issuer": "SBI Card", "segment": "Cashback", "joining": 999, "fee": 999, "waiver": 200000, "min_income": 300000, "base": 0.01, "cat": {"online": 0.05}, "cat_cap": {"online": 60000}, "reward_cap": 60000, "lounge_value": 0, "welcome": 0, "forex": 0.0399, "milestones": [], "redeem": "Auto cashback to statement, 1:1 rupees. No merchant restriction online.", "redeem_value": 1.0, "tags": ["5% online", "any merchant"], "note": "Flat 5% on ANY online spend (no merchant tie-in), 1% offline. ₹5,000/mo cashback cap.", "official_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html", "last_verified": "2026-06-18"}, {"id": "hdfc-millennia", "name": "HDFC Millennia", "issuer": "HDFC Bank", "segment": "Cashback", "joining": 1000, "fee": 1000, "waiver": 100000, "min_income": 350000, "base": 0.01, "cat": {"online": 0.05, "dining": 0.05, "entertainment": 0.05}, "cat_cap": {"online": 12000, "dining": 6000, "entertainment": 6000}, "lounge_value": 1600, "welcome": 1000, "forex": 0.035, "milestones": [], "redeem": "CashPoints → statement credit at 1:1 (or products at lower value). Use statement credit.", "redeem_value": 1.0, "tags": ["Amazon/Flipkart 5%", "quarterly lounge"], "note": "5% on Amazon, Flipkart, Swiggy, Zomato, Myntra, Cult, etc. ₹1,000 cashback cap/mo per bucket.", "official_url": "https://www.hdfcbank.com/personal/pay/cards/millennia-cards/millennia-credit-card", "last_verified": "2026-06-18"}, {"id": "flipkart-axis", "name": "Flipkart Axis", "issuer": "Axis Bank", "segment": "Cashback", "joining": 500, "fee": 500, "waiver": 350000, "min_income": 300000, "base": 0.015, "cat": {"online": 0.04, "dining": 0.04, "travel": 0.04}, "cat_cap": {}, "lounge_value": 1600, "welcome": 600, "forex": 0.035, "milestones": [], "redeem": "Direct cashback to statement, 1:1 rupees.", "redeem_value": 1.0, "tags": ["Flipkart 5%", "Swiggy/PVR 4%"], "note": "5% Flipkart/Cleartrip, 4% on preferred (Swiggy, Uber, PVR, cult), 1.5% flat.", "official_url": "https://www.axisbank.com/retail/cards/credit-card/flipkart-axisbank-credit-card", "last_verified": "2026-06-18"}, {"id": "tata-neu-infinity", "name": "Tata Neu Infinity (HDFC)", "issuer": "HDFC Bank", "segment": "Cashback", "joining": 1499, "fee": 1499, "waiver": 300000, "min_income": 600000, "base": 0.015, "cat": {"online": 0.05, "groceries": 0.05, "bills": 0.05}, "cat_cap": {}, "lounge_value": 3200, "welcome": 1499, "forex": 0.02, "milestones": [], "redeem": "NeuCoins (1 = ₹1) spent across Tata Neu ecosystem (BigBasket, Croma, 1mg, Air India, etc.).", "redeem_value": 1.0, "tags": ["Tata ecosystem", "5% NeuCoins", "UPI rewards"], "note": "5% NeuCoins on Tata brands + UPI rewards. Great if you shop BigBasket/Croma/Air India.", "official_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/tata-neu-infinity-hdfc-bank-credit-card", "last_verified": "2026-06-18"}, {"id": "axis-atlas", "name": "Axis Atlas", "issuer": "Axis Bank", "segment": "Travel", "joining": 5000, "fee": 5000, "waiver": 0, "min_income": 900000, "base": 0.02, "cat": {"travel": 0.05}, "cat_cap": {}, "lounge_value": 9000, "welcome": 2500, "forex": 0.035, "milestones": [[300000, 2500], [750000, 2500], [1500000, 5000]], "redeem": "EDGE Miles → transfer to airline/hotel partners (Marriott, Accor, Vistara...) ~₹1+/mile.", "redeem_value": 1.0, "tags": ["Miles", "airline transfer", "lounge"], "note": "2 EDGE Miles/₹100 base, 5/₹100 on travel. Milestones add miles. Transfer partners give best value.", "official_url": "https://www.axisbank.com/retail/cards/credit-card/axis-bank-atlas-credit-card", "last_verified": "2026-06-18"}, {"id": "amex-plat-travel", "name": "Amex Platinum Travel", "issuer": "American Express", "segment": "Travel", "joining": 3500, "fee": 5000, "waiver": 0, "min_income": 600000, "base": 0.012, "cat": {}, "cat_cap": {}, "lounge_value": 4000, "welcome": 4000, "forex": 0.035, "milestones": [[400000, 9000], [550000, 7000]], "redeem": "Membership Rewards → Taj vouchers / partner transfer. Milestone vouchers are the real value.", "redeem_value": 0.5, "tags": ["Milestone-driven", "Taj vouchers"], "note": "Value is almost entirely in the ₹4L & ₹5.5L milestone bonuses — only worth it if you hit them.", "official_url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/", "last_verified": "2026-06-18"}, {"id": "amex-mrcc", "name": "Amex Membership Rewards (MRCC)", "issuer": "American Express", "segment": "Rewards", "joining": 1000, "fee": 1500, "waiver": 0, "min_income": 600000, "base": 0.015, "cat": {}, "cat_cap": {}, "lounge_value": 0, "welcome": 1500, "forex": 0.035, "milestones": [[180000, 4500]], "redeem": "MR points → 18% off when buying gift vouchers (effective best route), or 1,000-point packs.", "redeem_value": 0.45, "tags": ["Entry Amex", "voucher value"], "note": "Key trick: 4 txns ≥₹1,500/mo gives 1,000 bonus pts; redeem to vouchers for best effective rate.", "official_url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/", "last_verified": "2026-06-18"}, {"id": "idfc-first-wealth", "name": "IDFC FIRST Wealth", "issuer": "IDFC FIRST Bank", "segment": "Travel", "joining": 0, "fee": 0, "waiver": null, "min_income": 1200000, "base": 0.0075, "cat": {"online": 0.025, "dining": 0.025}, "cat_cap": {}, "lounge_value": 4000, "welcome": 500, "forex": 0.015, "milestones": [], "redeem": "Reward points (never expire) 1 pt = ₹0.25 against statement / catalogue.", "redeem_value": 0.25, "tags": ["Lifetime free", "low forex", "10x"], "note": "Up to 10x points above ₹20k/mo spend. LTF + low 1.5% forex + lounge — great keep-forever card.", "official_url": "https://www.idfcfirstbank.com/credit-card/wealth", "last_verified": "2026-06-18"}, {"id": "hsbc-live-plus", "name": "HSBC Live+ ", "issuer": "HSBC", "segment": "Cashback", "joining": 0, "fee": 999, "waiver": 200000, "min_income": 400000, "base": 0.015, "cat": {"dining": 0.1, "groceries": 0.1, "entertainment": 0.1}, "cat_cap": {"dining": 12000, "groceries": 12000, "entertainment": 12000}, "lounge_value": 1600, "welcome": 1000, "forex": 0.0299, "milestones": [], "redeem": "Cashback auto-credited to statement, 1:1 rupees.", "redeem_value": 1.0, "tags": ["10% dining/grocery", "low forex"], "note": "10% cashback on dining, groceries & food delivery (capped ₹1,000/mo). Very strong for foodies.", "official_url": "https://www.hsbc.co.in/credit-cards/products/live-plus/", "last_verified": "2026-06-18"}, {"id": "bpcl-sbi-octane", "name": "BPCL SBI Octane", "issuer": "SBI Card", "segment": "Fuel", "joining": 1499, "fee": 1499, "waiver": 200000, "min_income": 400000, "base": 0.0025, "cat": {"fuel": 0.0725, "dining": 0.025, "groceries": 0.025, "entertainment": 0.025}, "cat_cap": {"fuel": 12000}, "lounge_value": 1600, "welcome": 6000, "forex": 0.035, "milestones": [], "redeem": "Reward points 1 = ₹0.25, best redeemed for BPCL fuel / catalogue.", "redeem_value": 0.25, "tags": ["7.25% fuel", "BPCL"], "note": "Best-in-class for fuel at BPCL pumps (~7.25% value). Worth it if you spend big on petrol/diesel.", "official_url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html", "last_verified": "2026-06-18"}, {"id": "indianoil-axis", "name": "IndianOil Axis", "issuer": "Axis Bank", "segment": "Fuel", "joining": 500, "fee": 500, "waiver": 50000, "min_income": 300000, "base": 0.01, "cat": {"fuel": 0.05, "online": 0.04, "dining": 0.04}, "cat_cap": {"fuel": 6000}, "lounge_value": 0, "welcome": 250, "forex": 0.035, "milestones": [], "redeem": "Reward points 1 = ₹1 against IOCL fuel at partner pumps.", "redeem_value": 1.0, "tags": ["4% IOCL fuel", "low fee"], "note": "5% value on IndianOil fuel + 4% on online/dining. Cheap entry fuel card.", "official_url": "https://www.axisbank.com/retail/cards/credit-card/indianoil-axis-bank-credit-card", "last_verified": "2026-06-18"}, {"id": "hdfc-regalia-gold", "name": "HDFC Regalia Gold", "issuer": "HDFC Bank", "segment": "Premium", "joining": 2500, "fee": 2500, "waiver": 400000, "min_income": 1200000, "base": 0.0128, "cat": {"online": 0.05, "groceries": 0.05, "dining": 0.05}, "cat_cap": {}, "lounge_value": 8000, "welcome": 2500, "forex": 0.02, "milestones": [[150000, 1500], [500000, 5000]], "redeem": "Reward points → flights/hotels on SmartBuy at 1 pt = ₹0.50 (best), or ₹0.30 catalogue.", "redeem_value": 0.5, "tags": ["5x on Nykaa/Marks", "lounge", "vouchers"], "note": "5x points on Marks&Spencer, Nykaa, Reliance Digital + 12 domestic lounges. Solid mid-premium.", "official_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/regalia-gold-credit-card", "last_verified": "2026-06-18"}, {"id": "axis-magnus", "name": "Axis Magnus / Reserve", "issuer": "Axis Bank", "segment": "Premium", "joining": 12500, "fee": 12500, "waiver": 2500000, "min_income": 1800000, "base": 0.012, "cat": {"travel": 0.05}, "cat_cap": {}, "lounge_value": 14000, "welcome": 12500, "forex": 0.02, "milestones": [[100000, 2000]], "redeem": "EDGE points → airline/hotel transfer partners — the transfer ratio is where the value is.", "redeem_value": 0.2, "tags": ["Transfer partners", "unlimited lounge"], "note": "Big lounge + transfer-partner value for heavy travellers. High fee — only pays off at scale.", "official_url": "https://www.axisbank.com/retail/cards/credit-card/reserve-credit-card/index", "last_verified": "2026-06-18"}, {"id": "icici-sapphiro", "name": "ICICI Sapphiro", "issuer": "ICICI Bank", "segment": "Premium", "joining": 6500, "fee": 3500, "waiver": 600000, "min_income": 1200000, "base": 0.01, "cat": {"online": 0.03, "dining": 0.03, "travel": 0.03}, "cat_cap": {}, "lounge_value": 7000, "welcome": 5000, "forex": 0.0349, "milestones": [], "redeem": "Reward points 1 = ₹0.25 (catalogue) — value is in lounge + movie/dining offers, not points.", "redeem_value": 0.25, "tags": ["Lounge", "BookMyShow 2-for-1"], "note": "Lifestyle premium card — buy-1-get-1 movies, golf, domestic + intl lounge. Points are weak.", "official_url": "https://www.icicibank.com/personal-banking/cards/credit-card/sapphiro-credit-card", "last_verified": "2026-06-18"}, {"id": "hdfc-infinia", "name": "HDFC Infinia Metal", "issuer": "HDFC Bank", "segment": "Super-premium", "joining": 12500, "fee": 12500, "waiver": 1000000, "min_income": 3600000, "base": 0.033, "cat": {"travel": 0.05, "online": 0.05, "groceries": 0.05}, "cat_cap": {}, "lounge_value": 16000, "welcome": 12500, "forex": 0.02, "milestones": [], "redeem": "5 RP/₹150 base, 10x on SmartBuy. Redeem 1 RP = ₹1 on SmartBuy flights/hotels (the killer feature).", "redeem_value": 1.0, "tags": ["10x SmartBuy", "unlimited lounge", "best-in-class"], "note": "Gold standard. 3.3% base, up to 33% on SmartBuy via 10x. Unlimited lounge (self+guest). Invite-heavy.", "official_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/infinia", "last_verified": "2026-06-18"}, {"id": "hdfc-diners-black", "name": "HDFC Diners Club Black", "issuer": "HDFC Bank", "segment": "Super-premium", "joining": 10000, "fee": 10000, "waiver": 800000, "min_income": 1750000, "base": 0.033, "cat": {"travel": 0.05, "online": 0.05, "dining": 0.05}, "cat_cap": {}, "lounge_value": 15000, "welcome": 10000, "forex": 0.02, "milestones": [[800000, 0]], "redeem": "Same 10x SmartBuy engine as Infinia; 1 RP = ₹1 on SmartBuy. Complimentary memberships (Swiggy One, etc.).", "redeem_value": 1.0, "tags": ["10x SmartBuy", "unlimited lounge", "memberships"], "note": "Near-Infinia rewards at a lower bar. Diners acceptance is the only catch. Excellent for big online spenders.", "official_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/diners-club-black", "last_verified": "2026-06-18"}, {"id": "icici-emeralde-private", "name": "ICICI Emeralde Private Metal", "issuer": "ICICI Bank", "segment": "Super-premium", "joining": 12499, "fee": 12499, "waiver": 1000000, "min_income": 3600000, "base": 0.03, "cat": {"online": 0.03, "travel": 0.03, "dining": 0.03}, "cat_cap": {}, "lounge_value": 16000, "welcome": 12499, "forex": 0.02, "milestones": [], "redeem": "6 RP/₹200, 1 RP = ₹1 across categories (incl. statement credit) — unusually flexible redemption.", "redeem_value": 1.0, "tags": ["1 pt = ₹1 anywhere", "unlimited lounge", "low forex"], "note": "Flat ~3% with the rare 1pt=₹1 flexibility (even rent/edu earn). Unlimited lounge + golf. Top all-rounder.", "official_url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card", "last_verified": "2026-06-18"}, {"id": "amex-platinum-charge", "name": "Amex Platinum Charge", "issuer": "American Express", "segment": "Super-premium", "joining": 60000, "fee": 60000, "waiver": 0, "min_income": 2500000, "base": 0.01, "cat": {}, "cat_cap": {}, "lounge_value": 45000, "welcome": 45000, "forex": 0.035, "milestones": [], "redeem": "MR points to partner transfer; but real value is Taj/Marriott/Hilton elite status + Centurion lounges + ₹45k+ of vouchers.", "redeem_value": 0.5, "tags": ["Status + lounges", "luxury benefits"], "note": "A benefits card, not a rewards card. Worth it only if you'll use the hotel status, lounges & vouchers.", "official_url": "https://www.americanexpress.com/in/charge-cards/platinum-card/", "last_verified": "2026-06-18"}], "categories": [["online", "Online shopping", "🛒"], ["dining", "Dining & food delivery", "🍽️"], ["groceries", "Groceries & quick-comm", "🛍️"], ["fuel", "Fuel", "⛽"], ["travel", "Travel (flights/hotels)", "✈️"], ["bills", "Utilities & bills", "💡"], ["entertainment", "Entertainment / OTT", "🎬"], ["other", "Everything else", "💳"]], "last_verified": "2026-06-18"};
+const CARDS = DB.cards, CATS = DB.categories, CK = CATS.map(c=>c[0]);
+const fmt = n => "₹"+Math.round(n).toLocaleString('en-IN');
+
+// spend presets (monthly, ₹)
+const PRESETS = {
+  "🎓 Young pro":   {online:18000,dining:9000,groceries:8000,fuel:4000,travel:6000,bills:5000,entertainment:4000,other:10000},
+  "👨‍👩‍👧 Family":   {online:22000,dining:8000,groceries:20000,fuel:8000,travel:8000,bills:12000,entertainment:5000,other:20000},
+  "✈️ Traveller":   {online:20000,dining:14000,groceries:8000,fuel:5000,travel:30000,bills:7000,entertainment:6000,other:15000},
+  "💼 HNI":         {online:40000,dining:25000,groceries:25000,fuel:12000,travel:50000,bills:20000,entertainment:12000,other:60000},
+  "🏠 Saver":       {online:8000,dining:3000,groceries:9000,fuel:3000,travel:2000,bills:6000,entertainment:1500,other:7000},
+};
+
+let state = {income:1800000, employment:"salaried", values_lounge:true,
+  spends:Object.assign({}, PRESETS["🎓 Young pro"])};
+
+document.getElementById('ncards').textContent = CARDS.length;
+document.getElementById('verdate').textContent = DB.last_verified || '—';
+
+// ---- build inputs ----
+const presetWrap = document.getElementById('presets');
+Object.keys(PRESETS).forEach(name=>{
+  const b=document.createElement('div'); b.className='preset'; b.textContent=name;
+  b.onclick=()=>{ state.spends=Object.assign({},PRESETS[name]); syncSliders(); render(); };
+  presetWrap.appendChild(b);
+});
+const slWrap=document.getElementById('sliders');
+CATS.forEach(([k,label,emoji])=>{
+  const row=document.createElement('div'); row.className='slrow';
+  row.innerHTML=`<div class="top"><span>${emoji} ${label}</span><b id="lab_${k}"></b></div>
+    <input type="range" id="sl_${k}" min="0" max="80000" step="500">`;
+  slWrap.appendChild(row);
+  row.querySelector('input').addEventListener('input',e=>{ state.spends[k]=+e.target.value; updLab(k); recalc(); });
+});
+function updLab(k){ document.getElementById('lab_'+k).textContent=fmt(state.spends[k]||0); }
+function syncSliders(){ CK.forEach(k=>{ document.getElementById('sl_'+k).value=state.spends[k]||0; updLab(k); }); }
+
+document.querySelectorAll('#emp button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#emp button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.employment=b.dataset.v; render();
+});
+document.getElementById('income').addEventListener('input',e=>{ state.income=+e.target.value||0; render(); });
+document.getElementById('lounge').addEventListener('change',e=>{ state.values_lounge=e.target.checked; render(); });
+
+// ---- scoring (mirror of credit_cards.py) ----
+function scoreCard(card){
+  const s=state.spends, annual=CK.reduce((a,k)=>a+(+s[k]||0),0)*12;
+  let reward=0; const per={};
+  CK.forEach(k=>{
+    const m=+s[k]||0, rate=(card.cat&&card.cat[k]!=null)?card.cat[k]:card.base;
+    let v=m*12*rate; const cap=card.cat_cap&&card.cat_cap[k];
+    if(cap!=null) v=Math.min(v,cap);
+    per[k]=Math.round(v); reward+=v;
+  });
+  if(card.reward_cap) reward=Math.min(reward,card.reward_cap);
+  let milestone=0; const hit=[];
+  (card.milestones||[]).forEach(([thr,bonus])=>{ if(annual>=thr&&bonus>0){milestone+=bonus;hit.push([thr,bonus]);} });
+  const lounge=state.values_lounge?(card.lounge_value||0):0;
+  const waiver=card.waiver, feeWaived=!!waiver&&annual>=waiver, effFee=feeWaived?0:(card.fee||0);
+  const net=reward+milestone+lounge-effFee;
+  return {card, reward:Math.round(reward), per, milestone:Math.round(milestone), hit,
+    lounge:Math.round(lounge), effFee, feeWaived, net:Math.round(net),
+    firstYear:Math.round(net+(card.welcome||0)-(card.joining||0)),
+    eligible: state.income>=(card.min_income||0),
+    effRate: annual?(100*reward/annual):0, annual};
+}
+
+// ---- combo optimizer (mirror of optimal_combos) ----
+const ADD_CARD=3000;
+function combos(arr,k){const out=[];(function rec(s,c){if(c.length===k){out.push(c.slice());return;}for(let i=s;i<arr.length;i++){c.push(arr[i]);rec(i+1,c);c.pop();}})(0,[]);return out;}
+function evalCombo(combo){
+  const s=state.spends, routed={}; combo.forEach(c=>routed[c.id]={});
+  const assign={};
+  CK.forEach(k=>{ const m=+s[k]||0; if(m<=0)return; let best=null;
+    combo.forEach(c=>{ const rate=(c.cat&&c.cat[k]!=null)?c.cat[k]:c.base; let v=m*12*rate;
+      const cap=c.cat_cap&&c.cat_cap[k]; if(cap!=null)v=Math.min(v,cap);
+      if(!best||v>best.v)best={c,v}; });
+    assign[k]=best.c.id; routed[best.c.id][k]=m; });
+  let reward=0,ms=0,fee=0,lounge=0; const perCard=[];
+  for(const c of combo){
+    const cs=routed[c.id], annual=CK.reduce((a,k)=>a+(+cs[k]||0),0)*12;
+    if(annual<=0) return null;
+    let rew=0; CK.forEach(k=>{ const m=+cs[k]||0; if(m<=0)return;
+      const rate=(c.cat&&c.cat[k]!=null)?c.cat[k]:c.base; let v=m*12*rate;
+      const cap=c.cat_cap&&c.cat_cap[k]; if(cap!=null)v=Math.min(v,cap); rew+=v; });
+    if(c.reward_cap)rew=Math.min(rew,c.reward_cap);
+    let mm=0;(c.milestones||[]).forEach(([thr,b])=>{if(annual>=thr&&b>0)mm+=b;});
+    const waiver=c.waiver, f=(waiver&&annual>=waiver)?0:(c.fee||0);
+    if(state.values_lounge)lounge=Math.max(lounge,c.lounge_value||0);
+    reward+=rew; ms+=mm; fee+=f;
+    perCard.push({name:c.name,annual:Math.round(annual),reward:Math.round(rew),fee:f,
+      cats:CK.filter(k=>(+cs[k]||0)>0)});
+  }
+  return {size:combo.length,cards:combo.map(c=>c.name),assign,perCard,
+    reward:Math.round(reward),milestone:Math.round(ms),lounge:Math.round(lounge),
+    fee,net:Math.round(reward+ms+lounge-fee)};
+}
+function optimalCombos(){
+  const elig=CARDS.filter(c=>state.income>=(c.min_income||0)); const best={};
+  for(let size=1;size<=3;size++){ if(elig.length<size)break; let b=null;
+    combos(elig,size).forEach(cb=>{const r=evalCombo(cb); if(r&&(!b||r.net>b.net))b=r;});
+    if(b)best[size]=b; }
+  let rec=1; for(let size=2;size<=3;size++){ if(best[size]&&best[rec]&&best[size].net-best[rec].net>=ADD_CARD)rec=size; }
+  best.recommended=rec; return best;
+}
+
+function recalc(){ document.getElementById('totm').textContent=fmt(CK.reduce((a,k)=>a+(+state.spends[k]||0),0));
+  document.getElementById('toty').textContent=fmt(CK.reduce((a,k)=>a+(+state.spends[k]||0),0)*12); render(); }
+
+function render(){
+  let scored=CARDS.map(scoreCard);
+  const eligible=scored.filter(x=>x.eligible).sort((a,b)=>b.net-a.net);
+  const top=eligible[0];
+
+  // KPIs
+  const sumWrap=document.getElementById('summary');
+  if(top){
+    sumWrap.innerHTML=`
+      <div class="kpi"><div class="l">Top pick</div><div class="v">${top.card.name}</div><div class="s">${top.card.issuer}</div></div>
+      <div class="kpi"><div class="l">Net value / year</div><div class="v">${fmt(top.net)}</div><div class="s">after the ${fmt(top.effFee)} effective fee</div></div>
+      <div class="kpi"><div class="l">First-year value</div><div class="v">${fmt(top.firstYear)}</div><div class="s">incl. welcome benefit</div></div>`;
+  } else sumWrap.innerHTML=`<div class="kpi"><div class="l">No eligible cards</div><div class="v">Lower income filter</div></div>`;
+
+  // ranked list
+  const maxNet=Math.max(1,...eligible.map(x=>x.net));
+  const res=document.getElementById('results'); res.innerHTML='';
+  eligible.forEach((x,i)=>res.appendChild(cardRow(x,i,maxNet)));
+
+  // ineligible (shown greyed at bottom)
+  const inel=scored.filter(x=>!x.eligible).sort((a,b)=>b.net-a.net).slice(0,3);
+  if(inel.length){
+    const h=document.createElement('div'); h.className='hint'; h.style.margin='10px 0 6px';
+    h.textContent='Below need a higher income than entered:';
+    res.appendChild(h);
+    inel.forEach(x=>{ const r=cardRow(x,'–',maxNet); r.classList.add('ineligible'); res.appendChild(r); });
+  }
+
+  renderCombo(); renderMax(); renderRedeem(eligible);
+}
+
+function renderCombo(){
+  const box=document.getElementById('combobox'); const cb=optimalCombos();
+  if(!cb[1]){ box.innerHTML='<div class="hint">No eligible cards for this income.</div>'; return; }
+  const rec=cb.recommended;
+  const emo=k=>{const z=CATS.find(z=>z[0]===k);return z?z[2]:'';};
+  const labOf=k=>{const z=CATS.find(z=>z[0]===k);return z?z[1]:k;};
+  // size comparison chips
+  let chips='<div class="comboscale">';
+  [1,2,3].forEach(sz=>{ if(!cb[sz])return; const on=sz===rec;
+    const gain= sz>1&&cb[sz-1]? cb[sz].net-cb[sz-1].net : 0;
+    chips+=`<div class="cscale ${on?'on':''}"><div class="cs-l">${sz} card${sz>1?'s':''}${on?' · best':''}</div>
+      <div class="cs-v">${fmt(cb[sz].net)}/yr</div>${sz>1?`<div class="cs-g">${gain>0?'+'+fmt(gain)+' vs '+(sz-1):'no gain'}</div>`:''}</div>`; });
+  chips+='</div>';
+  // recommended combo detail
+  const c=cb[rec];
+  const why = rec===1
+    ? `A single card is optimal for your spends — a 2nd card's extra rewards wouldn't beat its fee (need ≥ ${fmt(3000)}/yr gain to justify one).`
+    : `Splitting spends across ${rec} cards earns <b>${fmt(c.net - cb[1].net)}/yr more</b> than the best single card (${cb[1].cards[0]}).`;
+  const cardsHtml=c.perCard.map(pc=>{
+    const cats=pc.cats.length?pc.cats.map(k=>`${emo(k)} ${labOf(k)}`).join(', '):'everything else';
+    return `<div class="combocard">
+      <div class="cc-h"><b>${pc.name}</b><span>${fmt(pc.reward-pc.fee)}/yr net</span></div>
+      <div class="cc-route">Put on it → <b>${cats}</b></div>
+      <div class="cc-meta">routes ${fmt(pc.annual)}/yr of spend · fee ${pc.fee?'−'+fmt(pc.fee):'waived'}</div>
+    </div>`; }).join('<div class="cc-plus">+</div>');
+  box.innerHTML=`${chips}
+    <div class="adv gold" style="margin:12px 0">${why}</div>
+    <div class="comborow">${cardsHtml}</div>
+    <div class="tot" style="border-top:1px solid var(--line);margin-top:12px"><span>Combined net value</span><b style="color:var(--green)">${fmt(c.net)}/yr</b></div>`;
+}
+
+function cardRow(x,rank,maxNet){
+  const c=x.card, el=document.createElement('div');
+  el.className='cardrow'+(rank===0?' top':'');
+  const tags=(c.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+  const brk=CK.filter(k=>x.per[k]>0).map(k=>{
+    const lab=CATS.find(z=>z[0]===k); return `<div class="r"><span>${lab[2]} ${lab[1]}</span><b>${fmt(x.per[k])}</b></div>`;
+  }).join('');
+  const ms=x.milestone>0?`<div class="r"><span>🏁 Milestone bonuses</span><b>${fmt(x.milestone)}</b></div>`:'';
+  const lg=x.lounge>0?`<div class="r"><span>🛋️ Lounge value</span><b>${fmt(x.lounge)}</b></div>`:'';
+  const feeline=x.feeWaived?`<div class="r"><span>Annual fee</span><b style="color:var(--green)">waived ✓</b></div>`
+    :`<div class="r"><span>Annual fee</span><b style="color:var(--red)">−${fmt(c.fee)}</b></div>`;
+  el.innerHTML=`
+    <div class="crh">
+      <div><div class="nm"><span class="rank">${rank===0?'★':rank+1}</span>${c.name}</div>
+        <div class="iss">${c.issuer} · ${c.segment} · ${x.effRate.toFixed(1)}% effective back</div></div>
+      <div class="net"><div class="big">${fmt(x.net)}</div><div class="lbl">net / year</div></div>
+    </div>
+    <div class="tags">${tags}</div>
+    <div class="bar"><span style="width:${Math.max(4,100*x.net/maxNet)}%"></span></div>
+    <div class="detail">
+      <div class="note">${c.note}</div>
+      <div class="brk">${brk}${ms}${lg}${feeline}</div>
+      <div class="adv gold"><b>Maximise:</b> route your ${topCats(c).join(', ')} spends here — that's where it pays the most. ${c.waiver?`Spend ${fmt(c.waiver)}/yr to waive the renewal fee.`:''}</div>
+      <div class="adv"><b>Redeem:</b> ${c.redeem}</div>
+      ${c.welcome?`<div class="hint" style="margin-top:8px">🎁 Welcome benefit ≈ ${fmt(c.welcome)} (first year) · joining fee ${fmt(c.joining)} · forex markup ${(c.forex*100).toFixed(1)}%</div>`:''}
+      <div class="src">${c.official_url?`<a href="${c.official_url}" target="_blank" rel="noopener">Official terms ↗</a>`:'<span>official link pending</span>'} · verified ${c.last_verified||'—'} · <span class="srcnote">always confirm current rates on the issuer page</span></div>
+    </div>`;
+  el.querySelector('.crh').onclick=()=>el.classList.toggle('open');
+  return el;
+}
+// the categories where this card beats its own base rate
+function topCats(c){
+  if(!c.cat) return ['general'];
+  const arr=Object.entries(c.cat).filter(([k,v])=>v>c.base).sort((a,b)=>b[1]-a[1]).slice(0,3)
+    .map(([k])=>{const z=CATS.find(z=>z[0]===k);return z?z[1].toLowerCase():k;});
+  return arr.length?arr:['general'];
+}
+
+function renderMax(){
+  const s=state.spends, body=document.getElementById('maxbody'); body.innerHTML='';
+  CATS.forEach(([k,label,emoji])=>{
+    const m=+s[k]||0; if(m<=0) return;
+    let best=null;
+    CARDS.forEach(c=>{ if(state.income<(c.min_income||0))return;
+      const rate=(c.cat&&c.cat[k]!=null)?c.cat[k]:c.base; let v=m*12*rate;
+      const cap=c.cat_cap&&c.cat_cap[k]; if(cap!=null)v=Math.min(v,cap);
+      if(!best||v>best.v)best={nm:c.name,rate:rate*100,v}; });
+    if(best){
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${emoji} ${label}</td><td>${fmt(m*12)}</td><td>${best.nm}</td><td>${best.rate.toFixed(1)}%</td><td><b>${fmt(best.v)}</b></td>`;
+      body.appendChild(tr);
+    }
+  });
+}
+
+function renderRedeem(eligible){
+  const box=document.getElementById('redeembox');
+  const top3=eligible.slice(0,3);
+  box.innerHTML=`<div class="hint" style="margin-bottom:8px">General rule of value (best → worst): airline/hotel transfer partners & SmartBuy-style portals (₹1+/pt) → statement credit / cashback (₹1) → gift vouchers (₹0.3–0.5) → product catalogue / "pay with points" at checkout (₹0.2–0.3, avoid).</div>`+
+    top3.map(x=>`<div class="adv ${x.card.redeem_value>=0.8?'gold':''}" style="margin-top:8px"><b>${x.card.name}</b> — best route ≈ ₹${x.card.redeem_value}/pt: ${x.card.redeem}</div>`).join('');
+}
+
+// init
+syncSliders(); recalc();
+</script>
+</body>
+</html>

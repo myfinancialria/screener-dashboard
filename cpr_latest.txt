@@ -1,0 +1,36 @@
+
+==================================================================
+ NIFTY SCENARIO CARD   |   next session   |   setup: Higher Value (BULLISH)
+==================================================================
+ Prev close 24118   CPR: TC 24108 / Piv 24098 / BC 24088 (band 20)
+ India VIX 12.9 | ATR14 266 -> expected day ~+-195 pts
+
+ GLOBAL: US -1.18% | Asia -0.17% | USDINR -0.54% | Brent -2.33% | DXY +0.20%
+ >>> ESTIMATED OPEN: FLAT  (global composite: -0.22% ~ 24065)   [pass --gift in AM for firm call]
+
+ SUPPORT / RESISTANCE MAP:
+   Resistances : R1 24160  R2 24201  R3 24262  | wR1 24233  20d-hi 24140
+   Pivot zone  : TC 24108 / Pivot 24098 / BC 24088   (weekly pivot 24025)
+   Supports    : S1 24057  S2 23996  S3 23954  | wS1 23911  20d-lo 23070
+   Prior day   : high 24140  low 24037
+
+ OI MAP: unavailable (no Fyers token) — needs a live Fyers session; run locally after login.
+
+ CLOSE BRANCHES (15y odds for a 'Higher Value' day):
+   [GAP-UP  ] up-close   79%  close ~24160-24201
+   [FLAT    ] up-close   50%  close ~24088-24160  <== MOST LIKELY
+   [GAP-DOWN] up-close   24%  close ~23996-24057
+
+ PROBABLE TRADES (bias: BULLISH; risk: VIX 12.9, ATR 266):
+   Direction: LONG above the 24108-24088 band; thesis VOID on a close below BC 24088.
+   CONSERVATIVE: enter only after 15-min HOLD above TC 24108, on dip to 24108-24098.
+     SL daily close < BC 24088 (~126p) | Target R1 24160 | SKIP if gap-down.
+   MODERATE: long at open if above band / first pullback to TC 24108.
+     SL < S1 24057 (~61p, ~0.7 ATR) | T1 R1 24160 (book 50%), T2 R2 24201; trail SL->Piv after R1.
+   AGGRESSIVE: position into the gap (edge is overnight) OR long at open for R2/R3.
+     SL < S2 23996 or day-low (~1.2 ATR) | T R2 24201/R3 24262; ATM CE ok (mind theta).
+     Reversal: gap-down that RECLAIMS BC 24088 -> long, SL<day-low, T Piv 24098/R1 24160.
+   Risk/trade: Conservative <=1% | Moderate <=2% | Aggressive <=3%. Hard exit = close beyond the opposite band edge.
+
+ (Intraday drift from the open is ~flat historically — the edge is the gap/overnight. Not advice.)
+
